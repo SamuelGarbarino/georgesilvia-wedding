@@ -290,6 +290,7 @@ body::after {
 
 /* ---------- RSVP ---------- */
 .rsvp__note { margin: 20px auto 0; max-width: 40ch; opacity: .8; }
+.rsvp__invited { margin-top: 14px; padding: 10px 16px; max-width: 44ch; opacity: 1; font-weight: 500; color: var(--gold-soft); border: 1px solid rgba(201,161,59,.55); border-radius: 4px; }
 .card {
   position: relative; max-width: 720px; margin: clamp(48px, 7vw, 80px) auto 0; text-align: left;
   background: var(--ivory); color: var(--viola-deep); border-radius: 6px;

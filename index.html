@@ -262,6 +262,7 @@
     <p class="script kicker" data-i18n="rs.kicker">Ci sarai?</p>
     <h2 class="title" data-i18n="rs.title" data-split-lines>Conferma la tua presenza</h2>
     <p class="rsvp__note" data-i18n="rs.note">Ti chiediamo gentilmente di rispondere entro il 30 giugno 2027</p>
+    <p class="rsvp__note rsvp__invited" data-i18n="rs.invited">Il modulo è riservato a chi ha ricevuto l'invito: compilalo solo se il tuo nome è sull'invito.</p>
 
     <div class="card">
       <div class="card__ribbon" aria-hidden="true"></div>
@@ -312,12 +313,12 @@
               <input name="p_allergie" maxlength="200" data-i18n-ph="rs.optional" placeholder="Facoltativo"></label>
           </div>
 
-          <label class="field"><span data-i18n="rs.kids">Quanti figli verranno?</span>
+          <label class="field"><span data-i18n="rs.kids">Quanti dei tuoi figli invitati verranno?</span>
             <select name="bambini" aria-describedby="kids-note">
               <option value="0" data-i18n="rs.kids.none">Nessuno</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
             </select></label>
-          <p class="field__hint" id="kids-note" data-i18n="rs.kids.note">Se i tuoi figli hanno allergie, scrivile qui sotto insieme alle tue.</p>
+          <p class="field__hint" id="kids-note" data-i18n="rs.kids.note">Indica solo i tuoi figli, se sono stati invitati con te: non è possibile aggiungere bambini di altre famiglie. Se hanno allergie, scrivile qui sotto insieme alle tue.</p>
 
           <label class="field"><span data-i18n="rs.allergies">Le tue allergie o intolleranze</span>
             <input name="allergie" maxlength="200" data-i18n-ph="rs.optional" placeholder="Facoltativo"></label>
