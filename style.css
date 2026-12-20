@@ -335,6 +335,8 @@ body::after {
 .choice__card input:focus-visible + .choice__inner { outline: 1px solid var(--gold); outline-offset: 4px; }
 
 .couple { margin-bottom: 10px; }
+.kids__note { margin: -6px 0 18px; padding: 14px 18px; border-left: 2px solid var(--gold); background: rgba(201,161,59,.12); font-size: 16px; line-height: 1.5; }
+.kids__note strong { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 700; color: var(--viola); }
 .kids { margin: 4px 0 8px; }
 .kid { padding: 14px 18px 0; margin-bottom: 12px; border-left: 2px solid var(--gold); background: rgba(201,161,59,.08); }
 .kid__title { margin: 0 0 10px; font: 600 13px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--viola); }
