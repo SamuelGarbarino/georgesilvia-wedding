@@ -2,7 +2,7 @@
 (() => {
 const CONFIG = {
   // URL della Web App Google Apps Script (vedi HANDOFF.md). Vuoto = RSVP disattivato (simulato solo in locale).
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzPduPtBZXEPoHNxA2rbMJKMjwAlagKtrDdB8vqxTVTOMAmkfYYRZrmgvrittG-j1cV/exec",
   WEDDING: new Date("2027-09-18T11:00:00+02:00"),
   ADDRESS: "Villa Fenaroli Palace Hotel, Via Giuseppe Mazzini 14, 25086 Rezzato BS",
 };
