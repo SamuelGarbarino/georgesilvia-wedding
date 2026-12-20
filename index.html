@@ -318,7 +318,19 @@
               <option value="0" data-i18n="rs.kids.none">Nessuno</option>
               <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
             </select></label>
-          <p class="field__hint" id="kids-note" data-i18n="rs.kids.note">Indica solo i tuoi figli, se sono stati invitati con te: non è possibile aggiungere bambini di altre famiglie. Se hanno allergie, scrivile qui sotto insieme alle tue.</p>
+          <p class="field__hint" id="kids-note" data-i18n="rs.kids.note">Indica solo i tuoi figli invitati con te e scrivi il loro nome e cognome: non è possibile aggiungere bambini di altre famiglie. Se hanno allergie, scrivile qui sotto insieme alle tue.</p>
+          <div class="kids" id="rsvp-kids"></div>
+          <template id="kid-tpl">
+            <div class="kid">
+              <p class="kid__title"><span data-i18n="rs.kid">Figlio/a</span> <span class="kid__n"></span></p>
+              <div class="form__row">
+                <label class="field"><span data-i18n="rs.name">Nome</span>
+                  <input data-k="nome" autocomplete="off" required maxlength="60"></label>
+                <label class="field"><span data-i18n="rs.surname">Cognome</span>
+                  <input data-k="cognome" autocomplete="off" required maxlength="60"></label>
+              </div>
+            </div>
+          </template>
 
           <label class="field"><span data-i18n="rs.allergies">Le tue allergie o intolleranze</span>
             <input name="allergie" maxlength="200" data-i18n-ph="rs.optional" placeholder="Facoltativo"></label>

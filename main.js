@@ -140,6 +140,7 @@ $("#copy-addr").addEventListener("click", async () => {
 const form = $("#rsvp-form");
 const more = $("#rsvp-more");
 const couple = $("#rsvp-couple");
+const kidsBox = $("#rsvp-kids");
 const errEl = $("#rsvp-error");
 
 // Sì/No si sbloccano solo con nome e cognome; un tocco sulle carte bloccate porta al campo mancante
@@ -163,7 +164,23 @@ const reveal = (el, show) => {
 form.addEventListener("change", (e) => {
   if (e.target.name === "presente") reveal(more, e.target.value === "si");
   if (e.target.name === "tipo") reveal(couple, e.target.value === "coppia");
+  if (e.target.name === "bambini") syncKids();
 });
+
+// Un blocco nome e cognome per ogni figlio; cambiando il numero, i nomi già scritti restano
+function syncKids() {
+  const n = Number(form.elements.bambini.value) || 0;
+  while (kidsBox.children.length < n) {
+    const k = $("#kid-tpl").content.firstElementChild.cloneNode(true);
+    $(".kid__n", k).textContent = kidsBox.children.length + 1;
+    $('[data-k="cognome"]', k).value = form.elements.cognome.value.trim();
+    applyLang(k);
+    kidsBox.append(k);
+    if (hasGsap && !reduce) gsap.fromTo(k, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" });
+  }
+  while (kidsBox.children.length > n) kidsBox.lastElementChild.remove();
+}
+syncKids(); // numero ripristinato dal browser
 
 function collect() {
   const f = new FormData(form);
@@ -177,7 +194,7 @@ function collect() {
     allergie: presente === "si" ? val("allergie") : "",
     tipo,
     partner: tipo === "coppia" ? { nome: val("p_nome"), cognome: val("p_cognome"), allergie: val("p_allergie") } : null,
-    bambini: presente === "si" ? Number(val("bambini")) : 0,
+    figli: presente === "si" ? $$(".kid", kidsBox).map((k) => ({ nome: $('[data-k="nome"]', k).value.trim(), cognome: $('[data-k="cognome"]', k).value.trim() })) : [],
     lingua: lang,
     website: val("website"),
   };
@@ -190,6 +207,7 @@ function validate(d) {
   if (!d.presente) return "rs.err.choice";
   if (d.presente === "si" && !d.tipo) return "rs.err.type";
   if (d.partner && (!d.partner.nome || !d.partner.cognome)) return bad('[name="p_nome"], [name="p_cognome"]'), "rs.err.partner";
+  if (d.figli.some((k) => !k.nome || !k.cognome)) return bad("#rsvp-kids input"), "rs.err.kids";
   return "";
 }
 
